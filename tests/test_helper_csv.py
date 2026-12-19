@@ -1,4 +1,6 @@
 # coding: utf-8
+import pytest
+
 from decouple import Csv
 
 
@@ -34,3 +36,10 @@ def test_csv_quoted_parse():
 def test_csv_none():
     csv = Csv()
     assert [] == csv(None)
+
+
+def test_csv_bool_cast():
+    csv = Csv(bool, post_process=tuple)
+    assert csv('true, False, off, YES, 0, 1') == (True, False, False, True, False, True)
+    with pytest.raises(ValueError):
+        csv('on,maybe')
