@@ -66,7 +66,8 @@ class Config(object):
     def __init__(self, repository):
         self.repository = repository
 
-    def _cast_boolean(self, value):
+    @staticmethod
+    def _cast_boolean(value):
         """
         Helper to convert config values to boolean as ConfigParser do.
         """
@@ -267,7 +268,7 @@ class Csv(object):
         strip -- string of non-relevant characters to be passed to str.strip after the split.
         post_process -- callable to post process all casted values. Default is `list`.
         """
-        self.cast = cast
+        self.cast = Config._cast_boolean if cast is bool else cast
         self.delimiter = delimiter
         self.strip = strip
         self.post_process = post_process
@@ -299,7 +300,7 @@ class Choices(object):
         choices -- tuple of Django-like choices.
         """
         self.flat = flat or []
-        self.cast = cast
+        self.cast = Config._cast_boolean if cast is bool else cast
         self.choices = choices or []
 
         self._valid_values = []

@@ -101,3 +101,13 @@ def test_cast_to_int_with_booth_flat_list_and_django_like_choices():
 
     with pytest.raises(ValueError):
         choices('1')
+
+
+def test_boolean_choices_validate_the_parsed_value():
+    choices = Choices([False], cast=bool)
+    assert choices('off') is False
+    assert choices('') is False
+    with pytest.raises(ValueError):
+        choices('yes')
+    with pytest.raises(ValueError):
+        Choices([True, False], cast=bool)('maybe')

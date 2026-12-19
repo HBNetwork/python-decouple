@@ -337,6 +337,10 @@ You can also parametrize the *Csv Helper* to return other types of data.
     >>> config('LIST_OF_INTEGERS', cast=Csv(int))
     [1, 2, 3, 4, 5]
 
+    >>> os.environ['FLAGS'] = 'yes,off,0,True'
+    >>> config('FLAGS', cast=Csv(bool))
+    [True, False, False, True]
+
     >>> os.environ['COMPLEX_STRING'] = '%virtual_env%\t *important stuff*\t   trailing spaces   '
     >>> csv = Csv(cast=lambda s: s.upper(), delimiter='\t', strip=' %*')
     >>> csv(os.environ['COMPLEX_STRING'])
