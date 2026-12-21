@@ -23,7 +23,7 @@ else:
     read_config = lambda parser, file: parser.readfp(file)
 
 
-DEFAULT_ENCODING = 'UTF-8'
+DEFAULT_ENCODING = 'utf-8-sig'
 
 
 # Python 3.10 don't have strtobool anymore. So we move it here.

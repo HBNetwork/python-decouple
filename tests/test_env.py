@@ -140,3 +140,11 @@ def test_env_with_quote(config):
 def test_env_repo_keyerror(config):
     with pytest.raises(KeyError):
         config.repository['UndefinedKey']
+
+
+def test_env_utf8_bom(tmpdir):
+    envfile = tmpdir.join('.env')
+    envfile.write_binary(b'\xef\xbb\xbfKeyWithBom=value\nOtherKey=other\n')
+    config = Config(RepositoryEnv(str(envfile)))
+    assert 'value' == config('KeyWithBom')
+    assert 'other' == config('OtherKey')
