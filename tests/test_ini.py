@@ -126,3 +126,10 @@ def test_ini_empty_string_means_false(config):
 def test_ini_repo_keyerror(config):
     with pytest.raises(KeyError):
         config.repository['UndefinedKey']
+
+
+def test_ini_utf8_bom(tmpdir):
+    inifile = tmpdir.join('settings.ini')
+    inifile.write_binary(b'\xef\xbb\xbf[settings]\nKeyWithBom=value\n')
+    config = Config(RepositoryIni(str(inifile)))
+    assert 'value' == config('KeyWithBom')
