@@ -34,3 +34,10 @@ def test_csv_quoted_parse():
 def test_csv_none():
     csv = Csv()
     assert [] == csv(None)
+
+
+def test_csv_apostrophe_in_value():
+    csv = Csv()
+    assert ["O'Brien", 'Smith'] == csv("O'Brien,Smith")
+    assert ["D'Angelo", 'Smith', 'Lee'] == csv("D'Angelo, Smith, Lee")
+

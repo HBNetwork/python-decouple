@@ -1,5 +1,6 @@
 # coding: utf-8
 import os
+import re
 import sys
 import string
 from shlex import shlex
@@ -283,7 +284,17 @@ class Csv(object):
         splitter.whitespace = self.delimiter
         splitter.whitespace_split = True
 
-        return self.post_process(transform(s) for s in splitter)
+        try:
+            items = list(splitter)
+        except ValueError:
+            # Unbalanced quote (e.g. an apostrophe in "O'Brien"): fall back to
+            # a plain split on the delimiter characters.
+            items = [
+                s for s in re.split('[' + re.escape(self.delimiter) + ']+', value)
+                if s != ''
+            ]
+
+        return self.post_process(transform(s) for s in items)
 
 
 class Choices(object):
